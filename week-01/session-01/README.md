@@ -34,3 +34,16 @@ The session focused on developing a conceptual understanding of AI safety throug
 - Evaluation robustness
 - Introduction to Inspect AI
 - Research project direction
+
+## Practical Exercise
+
+### Practical 01: Simulating Reward Hacking
+
+A hands-on Python exercise exploring reward misspecification, Goodhart's Law, reward design and unintended incentives through a simplified cleaning robot environment.
+
+- [Access the interactive notebook on Kaggle](https://www.kaggle.com/code/shajiaalianwar/ai-safety-practical-01-simulating-reward-hackin)
+- Prerequisites: Basic Python
+- Estimated duration: 45 to 60 minutes
+- Submission deadline: 3 December 2026
+
+This exercise is a deterministic toy simulation and does not involve training a reinforcement learning agent.
