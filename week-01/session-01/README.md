@@ -41,7 +41,7 @@ The session focused on developing a conceptual understanding of AI safety throug
 
 A hands-on Python exercise exploring reward misspecification, Goodhart's Law, reward design and unintended incentives through a simplified cleaning robot environment.
 
-- [Access the interactive notebook on Kaggle](https://www.kaggle.com/code/shajiaalianwar/ai-safety-practical-01-simulating-reward-hackin)
+-[Access the interactive notebook on Kaggle](https://www.kaggle.com/code/shajiaalianwar/ai-safety-practical-1-simulating-reward-hacking)
 - Prerequisites: Basic Python
 - Estimated duration: 45 to 60 minutes
 - Submission deadline: 3 December 2026
