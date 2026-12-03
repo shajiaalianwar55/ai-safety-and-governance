@@ -7,11 +7,11 @@ type Config = typeof defaults;
 type Booking = { id: string; date: string; status: string; price: number; details: Record<string, string> & { games: string[] } };
 const url = "/api/bookings";
 
-async function api(path = url, body?: object) {
+async function api<T = { ok: boolean }>(path = url, body?: object): Promise<T> {
   const response = await fetch(path, body ? {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   } : { cache: "no-store" });
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(() => ({})) as T & { error?: string };
   if (!response.ok) throw new Error(data.error || "CampusKit could not complete that action. Please try again.");
   return data;
 }
@@ -30,7 +30,7 @@ export default function Home() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api().then((data) => {
+    api<{ settings: Config; isAdmin: boolean }>().then((data) => {
       setConfig(data.settings);
       setAdmin(data.isAdmin);
       setReady(true);
@@ -46,7 +46,7 @@ export default function Home() {
   }
 
   async function loadTeam() {
-    const data = await api(url + "?team");
+    const data = await api<{ settings: Config; rows: Booking[] }>(url + "?team");
     setRows(data.rows);
     setConfig(data.settings);
     setTeam(true);
@@ -56,7 +56,7 @@ export default function Home() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     void run(async () => {
-      const result = await api(url, {
+      const result = await api<{ id: string }>(url, {
         ...Object.fromEntries(form), games: form.getAll("games"), price: config.price, consent: form.has("consent"),
       });
       setReceipt(result.id);
